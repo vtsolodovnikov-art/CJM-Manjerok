@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CJM — Курорт Манжерок · Сбер</title>
+<link href="https://fonts.googleapis.com/css2?family=SB+Sans+Display:wght@400;600&family=Golos+Text:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sber-green:      #21A038;
+  --sber-green-dark: #167A2B;
+  --sber-green-deep: #0D4F1C;
+  --sber-green-pale: #E8F5EB;
+  --sber-green-mid:  #C2E8CB;
+  --sber-black:      #1A1A1A;
+  --sber-gray-1:     #F5F7F5;
+  --sber-gray-2:     #EBF0EC;
+  --sber-gray-3:     #D4DDD5;
+  --sber-gray-4:     #8FA690;
+  --sber-white:      #FFFFFF;
+
+  --row-contact-bg:  #F0F8F2;
+  --row-emotion-bg:  #F5FBF6;
+  --row-pain-bg:     #FDF3F3;
+  --row-upsell-bg:   #F0F8F2;
+  --row-metrics-bg:  #EEF4FF;
+  --row-how-bg:      #F5F0FF;
+
+  --font-display: 'Golos Text', sans-serif;
+  --font-body:    'Golos Text', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--sber-gray-1);
+  color: var(--sber-black);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  min-width: 1100px;
+}
+
+/* ═══ HEADER ═══════════════════════════════════════════════════════════════ */
+.header {
+  background: linear-gradient(135deg, var(--sber-green-deep) 0%, var(--sber-green-dark) 50%, var(--sber-green) 100%);
+  padding: 36px 48px 28px;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: 30%;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+}
+.header-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+}
+.header-left { flex: 1; }
+.sber-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 4px 12px 4px 6px;
+  margin-bottom: 16px;
+}
+.sber-logo {
+  width: 24px; height: 24px;
+  background: var(--sber-white);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.sber-logo svg { width: 14px; height: 14px; }
+.sber-badge-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.85);
+  text-transform: uppercase;
+}
+.header-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--sber-white);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.header-title span { color: rgba(255,255,255,0.65); font-weight: 300; }
+.header-subtitle {
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 300;
+  max-width: 560px;
+}
+.header-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+  padding-top: 4px;
+}
+.meta-tag {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.meta-tag strong { color: var(--sber-white); font-weight: 500; }
+
+/* ═══ EMOTION CURVE ═════════════════════════════════════════════════════════ */
+.curve-section {
+  background: var(--sber-green-deep);
+  padding: 16px 48px 0;
+}
+.curve-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 8px;
+}
+.curve-wrap { position: relative; height: 88px; }
+.curve-wrap svg { width: 100%; height: 100%; overflow: visible; }
+
+/* ═══ STAGE BAR ═════════════════════════════════════════════════════════════ */
+.stage-bar {
+  display: grid;
+  grid-template-columns: 120px repeat(8, 1fr);
+  background: var(--sber-black);
+  border-bottom: 3px solid var(--sber-green);
+}
+.stage-label-corner {
+  background: var(--sber-black);
+  display: flex; align-items: center; justify-content: center;
+  padding: 8px;
+}
+.stage-label-corner svg { opacity: 0.4; }
+
+.stage-cell {
+  padding: 12px 10px 10px;
+  border-left: 1px solid rgba(255,255,255,0.08);
+  position: relative;
+}
+.stage-num {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--sber-green);
+  margin-bottom: 4px;
+}
+.stage-name {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sber-white);
+  line-height: 1.25;
+}
+.stage-accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+
+/* ═══ GRID ══════════════════════════════════════════════════════════════════ */
+.cjm-grid { background: var(--sber-white); }
+
+.row-group {
+  display: grid;
+  grid-template-columns: 120px repeat(8, 1fr);
+  border-bottom: 1px solid var(--sber-gray-3);
+}
+.row-group:last-child { border-bottom: none; }
+
+.row-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  border-right: 2px solid var(--sber-gray-3);
+  gap: 6px;
+}
+.row-label-icon {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.row-label-icon svg { width: 14px; height: 14px; }
+.row-label-text {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--sber-gray-4);
+  line-height: 1.3;
+}
+
+.data-cell {
+  padding: 12px 11px 13px;
+  border-left: 1px solid var(--sber-gray-3);
+  vertical-align: top;
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+.data-cell:first-of-type { border-left: none; }
+
+/* Row backgrounds */
+.row-contacts .data-cell  { background: var(--row-contact-bg); }
+.row-emotion  .data-cell  { background: var(--row-emotion-bg); }
+.row-pain     .data-cell  { background: var(--row-pain-bg); }
+.row-upsell   .data-cell  { background: var(--row-upsell-bg); }
+.row-metrics  .data-cell  { background: var(--row-metrics-bg); }
+.row-how      .data-cell  { background: var(--row-how-bg); }
+
+/* Row label accents */
+.row-contacts .row-label-icon { background: #E8F5EB; }
+.row-contacts .row-label-icon svg { fill: var(--sber-green-dark); }
+.row-contacts .row-label { border-right-color: var(--sber-green-mid); }
+
+.row-emotion  .row-label-icon { background: #F3E8FF; }
+.row-emotion  .row-label-icon svg { fill: #7C3AED; }
+.row-emotion  .row-label { border-right-color: #DDD6FE; }
+
+.row-pain     .row-label-icon { background: #FEE2E2; }
+.row-pain     .row-label-icon svg { fill: #DC2626; }
+.row-pain     .row-label { border-right-color: #FECACA; }
+
+.row-upsell   .row-label-icon { background: #DCFCE7; }
+.row-upsell   .row-label-icon svg { fill: #15803D; }
+.row-upsell   .row-label { border-right-color: #BBF7D0; }
+
+.row-metrics  .row-label-icon { background: #DBEAFE; }
+.row-metrics  .row-label-icon svg { fill: #1D4ED8; }
+.row-metrics  .row-label { border-right-color: #BFDBFE; }
+
+.row-how      .row-label-icon { background: #EDE9FE; }
+.row-how      .row-label-icon svg { fill: #6D28D9; }
+.row-how      .row-label { border-right-color: #DDD6FE; }
+
+/* ═══ CELL CONTENT ══════════════════════════════════════════════════════════ */
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 5px;
+  color: var(--sber-black);
+  font-size: 11px;
+}
+.contact-item::before {
+  content: '→';
+  color: var(--sber-green);
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-top: 0;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.emotion-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding-top: 4px;
+}
+.emotion-emoji { font-size: 26px; line-height: 1; }
+.emotion-text  { font-size: 10.5px; color: #555; font-style: italic; line-height: 1.3; }
+
+.pain-text {
+  color: #7F1D1D;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.upsell-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.utag {
+  display: inline-block;
+  background: #DCFCE7;
+  border: 1px solid #BBF7D0;
+  color: #14532D;
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 500;
+}
+.utag-none {
+  background: var(--sber-gray-2);
+  border-color: var(--sber-gray-3);
+  color: var(--sber-gray-4);
+}
+
+/* METRICS */
+.metric-item {
+  margin-bottom: 9px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--sber-gray-3);
+}
+.metric-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.metric-name {
+  display: inline-block;
+  background: #DBEAFE;
+  border: 1px solid #BFDBFE;
+  color: #1E40AF;
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+.metric-desc {
+  font-size: 10.5px;
+  color: #374151;
+  line-height: 1.5;
+}
+
+.how-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 5px;
+  font-size: 11px;
+  color: #3B0764;
+}
+.how-bullet {
+  width: 14px; height: 14px;
+  background: var(--sber-green);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.how-bullet::after {
+  content: '';
+  width: 4px; height: 4px;
+  background: white;
+  border-radius: 50%;
+}
+
+/* Stage accent colors */
+.s1 { background: #1A3A4A; }
+.s2 { background: #21A038; }
+.s3 { background: #167A2B; }
+.s4 { background: #0D4F1C; }
+.s5 { background: #2D6A4F; }
+.s6 { background: #1A3A4A; }
+.s7 { background: #21A038; }
+.s8 { background: #0D4F1C; }
+
+/* ═══ FOOTER ════════════════════════════════════════════════════════════════ */
+.footer {
+  background: var(--sber-black);
+  padding: 18px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-left {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.08em;
+}
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sber-wordmark {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sber-green);
+  letter-spacing: 0.02em;
+}
+.manjerok-wordmark {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.45);
+}
+
+@media print {
+  body { min-width: unset; }
+  .header, .curve-section, .stage-bar, .cjm-grid, .footer {
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="sber-badge">
+        <div class="sber-logo">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C7.03 3 3 7.03 3 12s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 2c3.87 0 7 3.13 7 7s-3.13 7-7 7-7-3.13-7-7 3.13-7 7-7z" fill="#21A038"/>
+            <path d="M8 11.5l3 3 5-5" stroke="#21A038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="sber-badge-text">Сбер · Партнёрский банковский канал</span>
+      </div>
+      <div class="header-title">
+        CJM: Premium / Private Banking Client<br>
+        <span>Курорт Манжерок</span>
+      </div>
+      <div class="header-subtitle">
+        Триггер входа — проактивное предложение персонального менеджера банка &nbsp;·&nbsp; Фокус: монетизация и upsell на каждом этапе пути клиента
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-tag"><strong>Сегмент:</strong> Premium / Private Banking</div>
+      <div class="meta-tag"><strong>Канал:</strong> ПМ банка-партнёра</div>
+      <div class="meta-tag"><strong>Горизонт:</strong> Первичный визит + retention</div>
+    </div>
+  </div>
+</div>
+
+<!-- EMOTION CURVE -->
+<div class="curve-section">
+  <div class="curve-label">Эмоциональная кривая клиента</div>
+  <div class="curve-wrap">
+    <svg viewBox="0 0 1000 80" preserveAspectRatio="none">
+      <!-- grid -->
+      <line x1="0" y1="20" x2="1000" y2="20" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="0" y1="40" x2="1000" y2="40" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="0" y1="60" x2="1000" y2="60" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <!-- dividers -->
+      <line x1="125" y1="0" x2="125" y2="80" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="250" y1="0" x2="250" y2="80" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="375" y1="0" x2="375" y2="80" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="500" y1="0" x2="500" y2="80" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="625" y1="0" x2="625" y2="80" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="750" y1="0" x2="750" y2="80" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="875" y1="0" x2="875" y2="80" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="4,4"/>
+      <!-- area fill -->
+      <defs>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#21A038" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#21A038" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M62,60 C90,58 110,54 187,55 C230,55 245,52 312,56 C355,58 365,44 437,34 C475,28 490,12 562,10 C600,9 615,18 687,24 C720,26 740,18 812,14 C845,12 865,20 937,28 L937,80 L62,80 Z"
+            fill="url(#areaGrad)"/>
+      <!-- line -->
+      <path d="M62,60 C90,58 110,54 187,55 C230,55 245,52 312,56 C355,58 365,44 437,34 C475,28 490,12 562,10 C600,9 615,18 687,24 C720,26 740,18 812,14 C845,12 865,20 937,28"
+            fill="none" stroke="#21A038" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- dots -->
+      <circle cx="62"  cy="60" r="5" fill="#21A038" stroke="#0D4F1C" stroke-width="1.5"/>
+      <circle cx="187" cy="55" r="5" fill="#21A038" stroke="#0D4F1C" stroke-width="1.5"/>
+      <circle cx="312" cy="56" r="5" fill="#21A038" stroke="#0D4F1C" stroke-width="1.5"/>
+      <circle cx="437" cy="34" r="5" fill="#21A038" stroke="#0D4F1C" stroke-width="1.5"/>
+      <circle cx="562" cy="10" r="7" fill="#21A038" stroke="white"   stroke-width="2"/>
+      <circle cx="687" cy="24" r="5" fill="#21A038" stroke="#0D4F1C" stroke-width="1.5"/>
+      <circle cx="812" cy="14" r="5" fill="#21A038" stroke="#0D4F1C" stroke-width="1.5"/>
+      <circle cx="937" cy="28" r="5" fill="#21A038" stroke="#0D4F1C" stroke-width="1.5"/>
+      <!-- peak label -->
+      <text x="562" y="5" font-family="JetBrains Mono" font-size="8" fill="#21A038" text-anchor="middle">PEAK</text>
+      <!-- y labels -->
+      <text x="4" y="23" font-family="JetBrains Mono" font-size="8" fill="rgba(255,255,255,0.3)">+</text>
+      <text x="4" y="63" font-family="JetBrains Mono" font-size="8" fill="rgba(255,255,255,0.3)">−</text>
+    </svg>
+  </div>
+</div>
+
+<!-- STAGE HEADERS -->
+<div class="stage-bar">
+  <div class="stage-label-corner">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="white">
+      <path d="M10 2L2 6v8l8 4 8-4V6l-8-4zm0 2.2L16 7.6v4.8L10 15.8 4 12.4V7.6l6-3.4z" opacity=".4"/>
+    </svg>
+  </div>
+  <div class="stage-cell"><div class="stage-accent s1"></div><div class="stage-num">01</div><div class="stage-name">Осведом-лённость</div></div>
+  <div class="stage-cell"><div class="stage-accent s2"></div><div class="stage-num">02</div><div class="stage-name">Рассмот-рение</div></div>
+  <div class="stage-cell"><div class="stage-accent s3"></div><div class="stage-num">03</div><div class="stage-name">Бронирова-ние</div></div>
+  <div class="stage-cell"><div class="stage-accent s4"></div><div class="stage-num">04</div><div class="stage-name">Подготовка к поездке</div></div>
+  <div class="stage-cell"><div class="stage-accent s5"></div><div class="stage-num">05</div><div class="stage-name">Заезд</div></div>
+  <div class="stage-cell"><div class="stage-accent s6"></div><div class="stage-num">06</div><div class="stage-name">Пребыва-ние</div></div>
+  <div class="stage-cell"><div class="stage-accent s7"></div><div class="stage-num">07</div><div class="stage-name">Выезд</div></div>
+  <div class="stage-cell"><div class="stage-accent s8"></div><div class="stage-num">08</div><div class="stage-name">Post-stay</div></div>
+</div>
+
+<!-- CJM GRID -->
+<div class="cjm-grid">
+
+  <!-- ТОЧКИ КОНТАКТА -->
+  <div class="row-group row-contacts">
+    <div class="row-label">
+      <div class="row-label-icon">
+        <svg viewBox="0 0 14 14"><path d="M7 1a4 4 0 100 8A4 4 0 007 1zm0 9c-2.67 0-8 1.34-8 4v1h16v-1c0-2.66-5.33-4-8-4z"/></svg>
+      </div>
+      <div class="row-label-text">Точки<br>контакта</div>
+    </div>
+    <div class="data-cell"><div class="contact-item">ПМ банка — звонок / встреча</div><div class="contact-item">Письмо в Private Banking app</div><div class="contact-item">Витрина привилегий</div></div>
+    <div class="data-cell"><div class="contact-item">Dedicated лендинг</div><div class="contact-item">Виртуальный тур</div><div class="contact-item">ПМ отвечает на вопросы</div></div>
+    <div class="data-cell"><div class="contact-item">Банковское приложение</div><div class="contact-item">Сайт курорта</div><div class="contact-item">ПМ сопровождает сделку</div></div>
+    <div class="data-cell"><div class="contact-item">Email / push от курорта</div><div class="contact-item">Чат с консьержем</div><div class="contact-item">Pre-arrival анкета</div></div>
+    <div class="data-cell"><div class="contact-item">Ресепшн, welcome-drink</div><div class="contact-item">Mobile check-in</div><div class="contact-item">Консьерж курорта</div></div>
+    <div class="data-cell"><div class="contact-item">Ресторан, SPA, активности</div><div class="contact-item">Консьерж</div><div class="contact-item">Карта банка — расчёт</div></div>
+    <div class="data-cell"><div class="contact-item">Check-out, финальный счёт</div><div class="contact-item">Трансфер</div><div class="contact-item">Прощание с консьержем</div></div>
+    <div class="data-cell"><div class="contact-item">Email, звонок ПМ банка</div><div class="contact-item">Push в приложении</div><div class="contact-item">Программа лояльности</div></div>
+  </div>
+
+  <!-- ЭМОЦИЯ -->
+  <div class="row-group row-emotion">
+    <div class="row-label">
+      <div class="row-label-icon">
+        <svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="4.5" cy="6" r="1"/><circle cx="9.5" cy="6" r="1"/><path d="M4.5 9c.7 1 1.3 1.5 2.5 1.5S9 10 9.5 9" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+      </div>
+      <div class="row-label-text">Эмоция</div>
+    </div>
+    <div class="data-cell"><div class="emotion-wrap"><div class="emotion-emoji">🤔</div><div class="emotion-text">Умеренный<br>интерес</div></div></div>
+    <div class="data-cell"><div class="emotion-wrap"><div class="emotion-emoji">🧐</div><div class="emotion-text">Оценка,<br>скептицизм</div></div></div>
+    <div class="data-cell"><div class="emotion-wrap"><div class="emotion-emoji">😌</div><div class="emotion-text">Ожидание,<br>лёгкая тревога</div></div></div>
+    <div class="data-cell"><div class="emotion-wrap"><div class="emotion-emoji">😊</div><div class="emotion-text">Предвкушение</div></div></div>
+    <div class="data-cell"><div class="emotion-wrap"><div class="emotion-emoji">🤩</div><div class="emotion-text">Первое<br>впечатление</div></div></div>
+    <div class="data-cell"><div class="emotion-wrap"><div class="emotion-emoji">😍</div><div class="emotion-text">Пик<br>удовольствия</div></div></div>
+    <div class="data-cell"><div class="emotion-wrap"><div class="emotion-emoji">🙂</div><div class="emotion-text">Удовлетворение,<br>лёгкая грусть</div></div></div>
+    <div class="data-cell"><div class="emotion-wrap"><div class="emotion-emoji">😎</div><div class="emotion-text">Ностальгия,<br>открытость</div></div></div>
+  </div>
+
+  <!-- БОЛЬ -->
+  <div class="row-group row-pain">
+    <div class="row-label">
+      <div class="row-label-icon">
+        <svg viewBox="0 0 14 14"><path d="M7 1L1 13h12L7 1zm0 3v5M7 10.5v1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg>
+      </div>
+      <div class="row-label-text">Боль /<br>барьер</div>
+    </div>
+    <div class="data-cell"><div class="pain-text">ПМ не знает профиль клиента достаточно — оффер воспринимается как спам</div></div>
+    <div class="data-cell"><div class="pain-text">Непрозрачное ценообразование; неясно, что входит в банковский пакет vs. стандарт</div></div>
+    <div class="data-cell"><div class="pain-text">Фрикция оплаты — нельзя применить бонусы; долгое подтверждение брони</div></div>
+    <div class="data-cell"><div class="pain-text">Клиент не знает о доп. опциях; коммуникации безликие, не уровня Private</div></div>
+    <div class="data-cell"><div class="pain-text">Стандартный check-in с очередью — разрыв с Private-позиционированием</div></div>
+    <div class="data-cell"><div class="pain-text">Клиент не знает о скидках и привилегиях банка на территории курорта</div></div>
+    <div class="data-cell"><div class="pain-text">Счёт-сюрприз; холодный безличный check-out без персональных проводов</div></div>
+    <div class="data-cell"><div class="pain-text">Безликая рассылка; ПМ банка не знает об опыте клиента — разрыв данных</div></div>
+  </div>
+
+  <!-- МОНЕТИЗАЦИЯ -->
+  <div class="row-group row-upsell">
+    <div class="row-label">
+      <div class="row-label-icon">
+        <svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M7 3.5v1M7 9.5v1M5.2 5.2c0-.9.8-1.5 1.8-1.5s1.8.6 1.8 1.5-.8 1.2-1.8 1.4C5.8 6.8 5 7.2 5 8s.8 1.5 2 1.5 2-.6 2-1.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" fill="none"/></svg>
+      </div>
+      <div class="row-label-text">Монети-<br>зация</div>
+    </div>
+    <div class="data-cell"><div class="upsell-tags"><span class="utag utag-none">нет прямой</span></div><div style="font-size:10.5px;color:#555;margin-top:5px">Цель этапа — конверсия в интерес</div></div>
+    <div class="data-cell"><div class="upsell-tags"><span class="utag">Upgrade брони</span><span class="utag">Suite vs стандарт</span><span class="utag">Пакет «семья»</span><span class="utag">Пакет «пара»</span></div></div>
+    <div class="data-cell"><div class="upsell-tags"><span class="utag">Баллы / мили</span><span class="utag">Страховка</span><span class="utag">Трансфер</span></div></div>
+    <div class="data-cell"><div class="upsell-tags"><span class="utag">SPA</span><span class="utag">Гастро-ужин</span><span class="utag">Экскурсии</span><span class="utag">Детские программы</span></div></div>
+    <div class="data-cell"><div class="upsell-tags"><span class="utag">In-room upgrade</span><span class="utag">Welcome amenity</span></div></div>
+    <div class="data-cell"><div class="upsell-tags"><span class="utag">F&amp;B</span><span class="utag">SPA</span><span class="utag">Шопинг</span><span class="utag">Аренда</span><span class="utag">Экскурсии</span><span class="utag">Доп. ночи</span></div></div>
+    <div class="data-cell"><div class="upsell-tags"><span class="utag">Early-bird бронь</span><span class="utag">Подарочный сертификат</span></div></div>
+    <div class="data-cell"><div class="upsell-tags"><span class="utag">Реферал</span><span class="utag">Upgrade статуса</span><span class="utag">Новые даты</span></div></div>
+  </div>
+
+  <!-- МЕТРИКИ -->
+  <div class="row-group row-metrics">
+    <div class="row-label">
+      <div class="row-label-icon">
+        <svg viewBox="0 0 14 14"><rect x="1.5" y="1.5" width="11" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3 9.5l2.5-3 2 2L10 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </div>
+      <div class="row-label-text">Метрики</div>
+    </div>
+    <!-- 01 -->
+    <div class="data-cell">
+      <div class="metric-item"><div class="metric-name">Reach rate</div><div class="metric-desc">% клиентов сегмента, получивших оффер от ПМ</div></div>
+      <div class="metric-item"><div class="metric-name">Open rate</div><div class="metric-desc">% открытий письма / уведомления в приложении</div></div>
+      <div class="metric-item"><div class="metric-name">CR → интерес</div><div class="metric-desc">Доля клиентов, запросивших доп. информацию</div></div>
+    </div>
+    <!-- 02 -->
+    <div class="data-cell">
+      <div class="metric-item"><div class="metric-name">Time-to-decision</div><div class="metric-desc">Дней от первого контакта до решения о брони</div></div>
+      <div class="metric-item"><div class="metric-name">Bounce rate</div><div class="metric-desc">% покинувших лендинг без целевого действия</div></div>
+      <div class="metric-item"><div class="metric-name">% upgrade</div><div class="metric-desc">Доля выбравших номер выше стандартного при первой брони</div></div>
+    </div>
+    <!-- 03 -->
+    <div class="data-cell">
+      <div class="metric-item"><div class="metric-name">Booking CVR</div><div class="metric-desc">% перешедших от интереса к завершённой брони</div></div>
+      <div class="metric-item"><div class="metric-name">Avg. order value</div><div class="metric-desc">Средний чек первичного бронирования (руб.)</div></div>
+      <div class="metric-item"><div class="metric-name">% оплат баллами</div><div class="metric-desc">Доля транзакций с использованием бонусных баллов банка</div></div>
+    </div>
+    <!-- 04 -->
+    <div class="data-cell">
+      <div class="metric-item"><div class="metric-name">Pre-stay upsell rate</div><div class="metric-desc">% клиентов, докупивших услуги до заезда</div></div>
+      <div class="metric-item"><div class="metric-name">Avg. pre-arrival spend</div><div class="metric-desc">Средние допродажи до заезда на клиента (руб.)</div></div>
+      <div class="metric-item"><div class="metric-name">% заполнения анкеты</div><div class="metric-desc">Доля клиентов, заполнивших pre-arrival анкету предпочтений</div></div>
+    </div>
+    <!-- 05 -->
+    <div class="data-cell">
+      <div class="metric-item"><div class="metric-name">Check-in time</div><div class="metric-desc">Среднее время от входа до получения ключа (мин.)</div></div>
+      <div class="metric-item"><div class="metric-name">% VIP check-in</div><div class="metric-desc">Доля гостей, воспользовавшихся express / mobile заездом</div></div>
+      <div class="metric-item"><div class="metric-name">First-hour NPS</div><div class="metric-desc">Индекс удовлетворённости через 1 час после заезда</div></div>
+    </div>
+    <!-- 06 -->
+    <div class="data-cell">
+      <div class="metric-item"><div class="metric-name">In-stay spend / день</div><div class="metric-desc">Среднесуточные расходы гостя на территории курорта (руб.)</div></div>
+      <div class="metric-item"><div class="metric-name">Penetration rate</div><div class="metric-desc">% гостей, воспользовавшихся хотя бы одной доп. услугой</div></div>
+      <div class="metric-item"><div class="metric-name">SPA / F&amp;B attach rate</div><div class="metric-desc">Доля гостей, купивших SPA или ресторанный пакет</div></div>
+    </div>
+    <!-- 07 -->
+    <div class="data-cell">
+      <div class="metric-item"><div class="metric-name">Check-out NPS</div><div class="metric-desc">Итоговая оценка пребывания при выезде</div></div>
+      <div class="metric-item"><div class="metric-name">% repeat при выезде</div><div class="metric-desc">Доля гостей, оформивших следующую бронь прямо при выезде</div></div>
+      <div class="metric-item"><div class="metric-name">Bill vs. forecast</div><div class="metric-desc">Отклонение итогового счёта от ожидаемой суммы (руб. / %)</div></div>
+    </div>
+    <!-- 08 -->
+    <div class="data-cell">
+      <div class="metric-item"><div class="metric-name">Post-stay NPS</div><div class="metric-desc">NPS через 7 дней после выезда (email-опрос)</div></div>
+      <div class="metric-item"><div class="metric-name">Repeat rate 12 мес</div><div class="metric-desc">% вернувшихся в течение 12 месяцев после первого визита</div></div>
+      <div class="metric-item"><div class="metric-name">Referral CVR</div><div class="metric-desc">% реферальных приглашений, конвертировавшихся в бронь</div></div>
+      <div class="metric-item"><div class="metric-name">LTV</div><div class="metric-desc">Совокупный доход с клиента за 36 месяцев (руб.)</div></div>
+    </div>
+  </div>
+
+  <!-- СПОСОБЫ ДОСТИЖЕНИЯ -->
+  <div class="row-group row-how">
+    <div class="row-label">
+      <div class="row-label-icon">
+        <svg viewBox="0 0 14 14"><path d="M2 11l2.5-6 3 3L11 2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="11" cy="2" r="1.5" fill="currentColor"/></svg>
+      </div>
+      <div class="row-label-text">Способы<br>достижения</div>
+    </div>
+    <div class="data-cell">
+      <div class="how-item"><div class="how-bullet"></div><span>Скрипт ПМ на data-профиле клиента (travel history, семья, поводы)</span></div>
+      <div class="how-item"><div class="how-bullet"></div><span>Персонализация оффера: дата, тип номера, повод</span></div>
+      <div class="how-item"><div class="how-bullet"></div><span>Welcome-видео от курорта в приложении банка</span></div>
+    </div>
+    <div class="data-cell">
+      <div class="how-item"><div class="how-bullet"></div><span>Закрытый лендинг «только для клиентов Сбера»</span></div>
+      <div class="how-item"><div class="how-bullet"></div><span>Сравнительная таблица привилегий банк vs. стандарт</span></div>
+      <div class="how-item"><div class="how-bullet"></div><span>Виртуальный тур 360° и видео-превью номера</span></div>
+    </div>
+    <div class="data-cell">
+      <div class="how-item"><div class="how-bullet"></div><span>One-click booking из банковского приложения</span></div>
+      <div class="how-item"><div class="how-bullet"></div><span>Авто-применение баллов СберСпасибо</span></div>
+      <div class="how-item"><div class="how-bullet"></div><span>Instant confirmation + welcome-kit PDF</span></div>
+    </div>
+    <div class="data-cell">
+      <div class="how-item"><div class="how-bullet"></div><span>Один персональный консьерж на всё пребывание</span></div>
+      <div class="how-item"><div class="how-bullet"></div><span>Pre-arrival survey с офферами под профиль</span></div>
+      <div class="how-item"><div class="how-bullet"></div><span>Конструктор «собери своё пребывание» в приложении</span></div>
+    </div>
+    <div class="data-cell">
+      <div class="how-item"><div class="how-bullet"></div><span>Express / mobile check-in из приложения</span></div>
+      <div class="how-item"><div class="how-bullet"></div><span>Именное приветствие от GM / консьержа</span></div>
+      <div class="how-item"><div class="how-bullet"></div><span>Surprise &amp; delight по данным анкеты предпочтений</span></div>
+    </div>
+    <div class="data-cell">
+      <div class="how-item"><div class="how-bullet"></div><span>Push daily-офферы: завтрак → SPA → ужин</span></div>
+      <div class="how-item"><div class="how-bullet"></div><span>Карта Сбера — единый расчётный инструмент на курорте</span></div>
+      <div class="how-item"><div class="how-bullet"></div><span>«Счастливые часы» только для клиентов банка</span></div>
+    </div>
+    <div class="data-cell">
+      <div class="how-item"><div class="how-bullet"></div><span>Итог счёта на телефон накануне выезда</span></div>
+      <div class="how-item"><div class="how-bullet"></div><span>Оффер −15% на следующий визит прямо на ресепшн</span></div>
+      <div class="how-item"><div class="how-bullet"></div><span>Персональный подарок / открытка от курорта</span></div>
+    </div>
+    <div class="data-cell">
+      <div class="how-item"><div class="how-bullet"></div><span>API Манжерок → Сбер: передача данных о пребывании ПМ</span></div>
+      <div class="how-item"><div class="how-bullet"></div><span>Письмо с фото из поездки + итог начисленных бонусов</span></div>
+      <div class="how-item"><div class="how-bullet"></div><span>Реферальный оффер «пригласи друга — получи ночь»</span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">CJM · Курорт Манжерок · Партнёрский банковский канал · 2026</div>
+  <div class="footer-right">
+    <div class="sber-wordmark">Сбер</div>
+    <div style="color:rgba(255,255,255,0.2);font-size:18px">×</div>
+    <div class="manjerok-wordmark">Курорт Манжерок</div>
+  </div>
+</div>
+
+</body>
+</html>
